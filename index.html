@@ -1,11 +1,38 @@
 <!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Cuentas de los dos</title><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png">
 <style>
-body{font:16px system-ui,sans-serif;max-width:32rem;margin:auto;padding:1rem}
-input,select,button{font:inherit;padding:.6rem;margin:.25rem 0;box-sizing:border-box}
-input,select{width:100%}section{margin:1.5rem 0}li{margin:.5rem 0}progress{width:100%}
-.mal{color:#c0262d}.medio{color:#946200}.bien{color:#18794e}[hidden]{display:none}
-</style></head><body>
+:root{--ink:#28313d;--muted:#78808b;--paper:#f7f5f1;--card:#fffdfa;--line:#e7e2dc;--navy:#34465e;--navy-soft:#e8edf3;--rose:#b87983;--rose-soft:#f5e9eb;--sage:#728779;--gold:#b89b6a;--shadow:0 8px 30px rgba(40,49,61,.06)}
+*{box-sizing:border-box}body{font:15px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;max-width:880px;margin:0 auto;padding:28px 20px 56px;background:var(--paper);color:var(--ink)}
+h1,h2,h3{line-height:1.25;letter-spacing:-.025em}h1{font-size:clamp(1.65rem,5vw,2.25rem);margin:.3rem 0 .6rem}h2{font-size:1.35rem;margin:0 0 1rem}h3{font-size:1.05rem;margin:1.5rem 0 .65rem}
+#login{max-width:420px;margin:10vh auto;padding:36px;background:var(--card);border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow)}
+#login:before{content:"Juntos, en equilibrio";display:block;color:var(--rose);font-size:.78rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin-bottom:12px}
+#login h1{margin-bottom:1.5rem}#app>p:first-child{display:flex;align-items:center;justify-content:space-between;padding:12px 0}
+nav{display:flex;gap:8px;flex-wrap:wrap;padding:8px;background:#eeebe6;border:1px solid var(--line);border-radius:16px;margin:18px 0 24px}
+nav button{flex:1;min-width:80px;background:transparent;color:var(--muted);border:0;padding:10px 12px}
+nav button:hover,nav button:focus{background:var(--card);color:var(--navy);box-shadow:0 2px 8px #0000000b}
+section{margin:18px 0;padding:24px;background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow)}
+section[data-v="inicio"] h2:first-child{font-size:1.7rem;color:var(--navy)}
+input,select,button{font:inherit;padding:12px 14px;margin:5px 0;border-radius:11px;transition:background .18s,border-color .18s,transform .18s}
+input,select{width:100%;background:#fff;border:1px solid #ddd7cf;color:var(--ink);outline:none}
+input:focus,select:focus{border-color:var(--navy);box-shadow:0 0 0 3px #34465e14}
+label{display:block;color:var(--muted);font-size:.88rem;margin:8px 0}label select,label input{margin-top:5px}
+button{border:1px solid var(--line);background:#f3f0eb;color:var(--ink);font-weight:600;cursor:pointer}
+button:hover{transform:translateY(-1px);background:#eae5de}
+button[type=submit],form>button:not([type]){background:var(--navy);border-color:var(--navy);color:white}
+button[type=submit]:hover,form>button:not([type]):hover{background:#26374c}
+#saldar{background:var(--rose-soft);color:#8f5862;border-color:#ead4d8}
+ul{list-style:none;padding:0;margin:12px 0}li{margin:8px 0;padding:14px 15px;background:#faf8f5;border:1px solid var(--line);border-radius:13px}
+li button{font-size:.82rem;padding:7px 10px;margin-left:4px}progress{width:100%;height:8px;display:block;margin:10px 0;accent-color:var(--sage);border-radius:20px;overflow:hidden}
+.mal{color:#a34e58}.medio{color:#9a7940}.bien{color:#587662}
+#vista,#resumen,#total,#proporcion,#estimado,#ahorrado{padding:12px 14px;background:var(--navy-soft);color:var(--navy);border-radius:12px}
+form{display:grid;gap:8px}form p{margin:6px 0}form label{margin:0}
+#filtros{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+details{margin-top:10px}summary{cursor:pointer;color:var(--navy);font-weight:600}
+#yo{font-weight:700;color:var(--navy)}#salir{background:transparent;color:var(--muted)}
+[hidden]{display:none!important}
+@media(min-width:640px){#gasto,#ingreso,#meta,#aporte,#item{grid-template-columns:repeat(2,minmax(0,1fr))}#gasto label,#gasto #vista,#gasto #delista,#gasto button,#ingreso button,#meta button,#aporte button,#item button{grid-column:1/-1}#filtros{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:480px){body{padding:16px 12px 36px}section{padding:18px;border-radius:16px}nav{gap:4px}nav button{min-width:65px;padding:9px 7px;font-size:.9rem}#filtros{grid-template-columns:1fr 1fr}}
+</style></head><body><div class="brand" aria-hidden="true"></div>
 <form id="login"><h1>Entrar</h1><input name="email" type="email" placeholder="Correo" required><input name="clave" type="password" placeholder="Contraseña" required><button>Entrar</button></form>
 <main id="app" hidden>
 <p><b id="yo"></b> <button id="salir">Salir</button></p>
