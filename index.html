@@ -1,0 +1,37 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cuentas de los dos</title><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png">
+<style>
+body{font:16px system-ui,sans-serif;max-width:32rem;margin:auto;padding:1rem}
+input,select,button{font:inherit;padding:.6rem;margin:.25rem 0;box-sizing:border-box}
+input,select{width:100%}section{margin:1.5rem 0}li{margin:.5rem 0}progress{width:100%}
+.mal{color:#c0262d}.medio{color:#946200}.bien{color:#18794e}[hidden]{display:none}
+</style></head><body>
+<form id="login"><h1>Entrar</h1><input name="email" type="email" placeholder="Correo" required><input name="clave" type="password" placeholder="Contraseña" required><button>Entrar</button></form>
+<main id="app" hidden>
+<p><b id="yo"></b> <button id="salir">Salir</button></p>
+<nav><button data-ir="inicio">Inicio</button> <button data-ir="lista">Gastos</button> <button data-ir="pres">Presupuesto</button> <button data-ir="ahorro">Ahorro</button> <button data-ir="compras">Compras</button></nav>
+<section data-v="inicio"><h2 id="balance"></h2><button id="saldar">Saldar cuentas</button></section>
+<section data-v="inicio"><h2>Nuevo gasto</h2><form id="gasto">
+<input name="monto" inputmode="numeric" placeholder="Monto" class="cop" required><input name="fecha" type="date" required>
+<select name="categoria" required></select><input name="nota" placeholder="Nota">
+<label>Pagó<select name="pagado_por"><option value="jose">José</option><option value="marilin">Marilin</option></select></label>
+<label>Reparto<select name="reparto"><option value="50">50/50</option><option value="prop">Proporcional a ingresos</option><option value="jose">Solo José</option><option value="marilin">Solo Marilin</option><option value="pct">Porcentaje</option></select></label>
+<input name="pct" type="number" min="0" max="100" value="50" aria-label="Porcentaje de José" placeholder="% de José" hidden>
+<p id="vista"></p><p id="delista" hidden>Incluye artículos de la lista. <button type="button" id="soltar">Desvincular</button></p><button>Guardar gasto</button></form></section>
+<section data-v="pres" hidden><h2>Mes</h2><input id="mes" type="month">
+<h3>Cada uno</h3><ul id="personas"></ul><h3>Presupuesto de pareja</h3><p id="total"></p><ul id="presupuesto"></ul><button id="nueva">Nueva categoría</button> <button id="copiar">Copiar mes anterior</button>
+<h3>Ingresos</h3><p id="proporcion"></p><ul id="ingresos"></ul>
+<form id="ingreso"><select name="quien"><option value="jose">José</option><option value="marilin">Marilin</option></select><input name="monto" inputmode="numeric" class="cop" placeholder="Monto" required><input name="fuente" placeholder="Fuente" required><input name="fecha" type="date" required><button>Agregar ingreso</button></form></section>
+<section data-v="lista" hidden><h2>Gastos</h2><div id="filtros">
+<select id="periodo"><option value="dia">Día</option><option value="semana">Semana</option><option value="mes" selected>Mes</option></select><input id="ref" type="date">
+<select id="fq"><option value="">Pareja</option><option value="jose">José</option><option value="marilin">Marilin</option></select><select id="fc"></select>
+<select id="fr"><option value="">Todo reparto</option><option value="comun">Compartidos</option><option value="50">50/50</option><option value="prop">Proporcional</option><option value="pct">Porcentaje</option><option value="jose">Solo José</option><option value="marilin">Solo Marilin</option></select></div>
+<p id="resumen"></p><ul id="gastos"></ul></section>
+<section data-v="ahorro" hidden><h2>Ahorro</h2><p id="ahorrado"></p><ul id="metas"></ul>
+<form id="meta"><input name="nombre" placeholder="Nueva meta" required><input name="objetivo" class="cop" inputmode="numeric" placeholder="Objetivo" required><label>Fecha límite<input name="limite" type="date"></label><button>Crear meta</button></form>
+<form id="aporte"><select name="meta_id" required></select><select name="quien"><option value="jose">José</option><option value="marilin">Marilin</option><option value="ambos">Ambos, proporcional</option></select><input name="monto" class="cop" inputmode="numeric" placeholder="Monto" required><input name="fecha" type="date" required><button>Aportar</button></form></section>
+<section data-v="compras" hidden><h2>Lista de compras</h2><form id="item"><input name="nombre" placeholder="Artículo" required><input name="estimado" class="cop" inputmode="numeric" placeholder="Precio estimado (opcional)"><button>Agregar</button></form>
+<p id="estimado"></p><ul id="compras"></ul><button id="agasto">Convertir marcados en gasto</button></section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="config.js"></script><script src="app.js"></script><script src="extra.js"></script></body></html>
